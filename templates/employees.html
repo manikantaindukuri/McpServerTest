@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Employees | Employee desk{% endblock %}
+{% block content %}
+<div class="columns">
+  <section>
+    <div class="heading">
+      <h1>Employees</h1>
+      <form method="get" role="search"><input type="search" name="q" value="{{ search }}" placeholder="Search" aria-label="Search employees"></form>
+    </div>
+    {% if employees %}
+    <ul class="list">
+      {% for e in employees %}
+      <li><a class="row" href="{{ url_for('employee', employee_id=e.id) }}">
+        <span><b>{{ e.name }}</b><small>{{ e.role }}, {{ e.email }}</small></span>
+        <span class="count">{{ e.open_notes }} open {{ 'note' if e.open_notes == 1 else 'notes' }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% elif search %}
+    <p class="empty">Nobody matches “{{ search }}”.</p>
+    {% else %}
+    <p class="empty">No employees yet. Add the first one with the form, or ask an agent to do it.</p>
+    {% endif %}
+  </section>
+  <aside>
+    <h2>Add an employee</h2>
+    <form method="post" action="{{ url_for('add_employee') }}" class="stack">
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Role <input name="role" required></label>
+      <button>Add employee</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

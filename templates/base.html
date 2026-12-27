@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Employee desk{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-latest="{{ latest_id }}">
+{% if session.username %}
+<header>
+  <strong>Employee desk</strong>
+  <nav>
+    <a href="{{ url_for('employees') }}" {% if request.endpoint in ('employees', 'employee') %}aria-current="page"{% endif %}>Employees</a>
+    <a href="{{ url_for('activity') }}" {% if request.endpoint == 'activity' %}aria-current="page"{% endif %}>Activity</a>
+  </nav>
+  <form method="post" action="{{ url_for('logout') }}">
+    <span>{{ session.username }}</span>
+    <button class="quiet">Log out</button>
+  </form>
+</header>
+{% endif %}
+<main>
+  {% for message in get_flashed_messages() %}<p class="alert" role="alert">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% if session.username %}<script src="{{ url_for('static', filename='live.js') }}"></script>{% endif %}
+</body>
+</html>

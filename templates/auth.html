@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% set signing_up = mode == 'signup' %}
+{% block title %}{{ 'Create account' if signing_up else 'Log in' }} | Employee desk{% endblock %}
+{% block content %}
+<section class="auth">
+  <h1>{{ 'Create your account' if signing_up else 'Log in to Employee desk' }}</h1>
+  <form method="post" class="stack">
+    <label>Username <input name="username" autocomplete="username" required autofocus></label>
+    <label>Password
+      <input name="password" type="password" required
+             {% if signing_up %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+    </label>
+    <button>{{ 'Create account' if signing_up else 'Log in' }}</button>
+  </form>
+  {% if signing_up %}
+  <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  {% else %}
+  <p>First time here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.name }} | Employee desk{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('employees') }}">All employees</a></p>
+<h1>{{ employee.name }}</h1>
+<p class="muted">{{ employee.role }}, {{ employee.email }}</p>
+<h2>Notes</h2>
+{% if employee.notes %}
+<ul class="list">
+  {% for n in employee.notes %}
+  <li class="row {{ 'done' if n.done }}">
+    <span class="body">{{ n.body }}</span>
+    <form method="post" action="{{ url_for('set_note_done', note_id=n.id) }}">
+      <input type="hidden" name="done" value="{{ 0 if n.done else 1 }}">
+      <button class="quiet">{{ 'Reopen' if n.done else 'Mark done' }}</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No notes for {{ employee.name }} yet.</p>
+{% endif %}
+<form method="post" action="{{ url_for('add_note', employee_id=employee.id) }}" class="inline">
+  <input name="body" placeholder="Write a note" aria-label="New note" required>
+  <button>Assign note</button>
+</form>
+{% endblock %}

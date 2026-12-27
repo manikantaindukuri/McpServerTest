@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Activity | Employee desk{% endblock %}
+{% block content %}
+<h1>Activity</h1>
+<p class="muted">Every change, and which door it came through. This page updates by itself. Times are UTC.</p>
+{% if activity %}
+<table>
+  <thead><tr><th>Time</th><th>Came through</th><th>By</th><th>What changed</th></tr></thead>
+  <tbody>
+  {% for a in activity %}
+  <tr>
+    <td class="muted">{{ a.created_at }}</td>
+    <td><span class="tag {{ a.source }}">{{ 'MCP server' if a.source == 'mcp' else 'Website' }}</span></td>
+    <td>{% if a.source == 'mcp' %}<code>{{ a.actor }}</code>{% else %}{{ a.actor }}{% endif %}</td>
+    <td class="body">{{ a.summary }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Nothing has happened yet. Add an employee and it will show up here.</p>
+{% endif %}
+{% endblock %}
